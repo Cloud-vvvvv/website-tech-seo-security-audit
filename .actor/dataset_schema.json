@@ -1,0 +1,449 @@
+{
+    "actorSpecification": 1,
+    "fields": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+            "inputUrl": {
+                "type": "string",
+                "description": "Website as provided in the input",
+                "nullable": true,
+                "example": "company.com"
+            },
+            "url": {
+                "type": "string",
+                "description": "Normalized URL that was audited",
+                "nullable": true,
+                "example": "https://company.com/"
+            },
+            "finalUrl": {
+                "type": "string",
+                "description": "URL after redirects",
+                "nullable": true,
+                "example": "https://www.company.com/"
+            },
+            "domain": {
+                "type": "string",
+                "description": "Hostname of the final URL",
+                "nullable": true,
+                "example": "www.company.com"
+            },
+            "status": {
+                "type": "string",
+                "description": "checked, skipped_robots, invalid, or error",
+                "nullable": true,
+                "example": "checked"
+            },
+            "checkedAt": {
+                "type": "string",
+                "description": "ISO timestamp of the audit",
+                "nullable": true,
+                "example": "2026-12-15T03:00:00.000Z"
+            },
+            "chargeable": {
+                "type": "boolean",
+                "description": "Whether this row was charged as one site-checked event",
+                "nullable": true,
+                "example": true
+            },
+            "httpStatus": {
+                "type": "number",
+                "description": "Homepage HTTP status code",
+                "nullable": true,
+                "example": 200
+            },
+            "redirectChain": {
+                "type": "array",
+                "description": "Redirect hops before the final URL",
+                "nullable": true,
+                "example": [
+                    {
+                        "url": "https://company.com/",
+                        "status": 301,
+                        "location": "https://www.company.com/"
+                    }
+                ],
+                "items": {
+                    "type": "object"
+                }
+            },
+            "responseTimeMs": {
+                "type": "number",
+                "description": "Time to fetch homepage HTML in ms",
+                "nullable": true,
+                "example": 420
+            },
+            "contentType": {
+                "type": "string",
+                "description": "Homepage Content-Type header",
+                "nullable": true,
+                "example": "text/html; charset=UTF-8"
+            },
+            "htmlBytes": {
+                "type": "number",
+                "description": "Size of fetched HTML in bytes (capped at 2 MB)",
+                "nullable": true,
+                "example": 85400
+            },
+            "title": {
+                "type": "string",
+                "description": "Page <title>",
+                "nullable": true,
+                "example": "Company — Widgets for Teams"
+            },
+            "metaDescription": {
+                "type": "string",
+                "description": "Meta description",
+                "nullable": true,
+                "example": "We help teams ship widgets faster."
+            },
+            "canonical": {
+                "type": "string",
+                "description": "Canonical URL",
+                "nullable": true,
+                "example": "https://www.company.com/"
+            },
+            "robotsMeta": {
+                "type": "string",
+                "description": "Robots meta tag content",
+                "nullable": true,
+                "example": "index, follow"
+            },
+            "lang": {
+                "type": "string",
+                "description": "html lang attribute",
+                "nullable": true,
+                "example": "en"
+            },
+            "h1": {
+                "type": "string",
+                "description": "First H1 heading text",
+                "nullable": true,
+                "example": "Widgets for Teams"
+            },
+            "h1Count": {
+                "type": "number",
+                "description": "Number of H1 headings",
+                "nullable": true,
+                "example": 1
+            },
+            "headings": {
+                "type": "object",
+                "description": "Heading counts h1-h6",
+                "nullable": true,
+                "example": {
+                    "h1": 1,
+                    "h2": 4,
+                    "h3": 6,
+                    "h4": 0,
+                    "h5": 0,
+                    "h6": 0
+                },
+                "required": [],
+                "additionalProperties": true,
+                "properties": {}
+            },
+            "wordCount": {
+                "type": "number",
+                "description": "Approximate visible word count",
+                "nullable": true,
+                "example": 640
+            },
+            "images": {
+                "type": "object",
+                "description": "Image count and missing-alt count",
+                "nullable": true,
+                "example": {
+                    "total": 12,
+                    "missingAlt": 3
+                },
+                "required": [],
+                "additionalProperties": true,
+                "properties": {}
+            },
+            "links": {
+                "type": "object",
+                "description": "Internal/external link counts",
+                "nullable": true,
+                "example": {
+                    "internal": 28,
+                    "external": 5
+                },
+                "required": [],
+                "additionalProperties": true,
+                "properties": {}
+            },
+            "openGraph": {
+                "type": "object",
+                "description": "Open Graph tags (title, description, image, ...)",
+                "nullable": true,
+                "example": {
+                    "title": "Company",
+                    "image": "https://www.company.com/og.png"
+                },
+                "required": [],
+                "additionalProperties": true,
+                "properties": {}
+            },
+            "twitterCard": {
+                "type": "object",
+                "description": "Twitter Card tags",
+                "nullable": true,
+                "example": {
+                    "card": "summary_large_image"
+                },
+                "required": [],
+                "additionalProperties": true,
+                "properties": {}
+            },
+            "jsonLdTypes": {
+                "type": "array",
+                "description": "Schema.org @type values from JSON-LD",
+                "nullable": true,
+                "example": [
+                    "Organization",
+                    "WebSite"
+                ],
+                "items": {
+                    "type": "string"
+                }
+            },
+            "favicon": {
+                "type": "string",
+                "description": "Favicon URL",
+                "nullable": true,
+                "example": "https://www.company.com/favicon.ico"
+            },
+            "generator": {
+                "type": "string",
+                "description": "Generator meta tag",
+                "nullable": true,
+                "example": "WordPress 6.8"
+            },
+            "technologies": {
+                "type": "array",
+                "description": "Detected technologies with category, confidence, evidence",
+                "nullable": true,
+                "example": [
+                    {
+                        "name": "WordPress",
+                        "category": "CMS",
+                        "confidence": "high",
+                        "evidence": "wp-content/wp-includes path"
+                    }
+                ],
+                "items": {
+                    "type": "object"
+                }
+            },
+            "cms": {
+                "type": "string",
+                "description": "Primary CMS / e-commerce platform detected",
+                "nullable": true,
+                "example": "WordPress"
+            },
+            "analytics": {
+                "type": "array",
+                "description": "Detected analytics tools",
+                "nullable": true,
+                "example": [
+                    "Google Analytics"
+                ],
+                "items": {
+                    "type": "string"
+                }
+            },
+            "seoScore": {
+                "type": "number",
+                "description": "SEO basics score 0-100",
+                "nullable": true,
+                "example": 82
+            },
+            "securityScore": {
+                "type": "number",
+                "description": "Security-header score 0-100",
+                "nullable": true,
+                "example": 65
+            },
+            "securityGrade": {
+                "type": "string",
+                "description": "Security-header grade A+ to F",
+                "nullable": true,
+                "example": "C"
+            },
+            "overallScore": {
+                "type": "number",
+                "description": "Overall score 0-100 (60% SEO, 40% security)",
+                "nullable": true,
+                "example": 75
+            },
+            "grade": {
+                "type": "string",
+                "description": "Overall grade A-F",
+                "nullable": true,
+                "example": "B"
+            },
+            "securityHeaders": {
+                "type": "object",
+                "description": "Per-header pass/fail checks",
+                "nullable": true,
+                "example": {
+                    "https": true,
+                    "hsts": false,
+                    "csp": false
+                },
+                "required": [],
+                "additionalProperties": true,
+                "properties": {}
+            },
+            "robots": {
+                "type": "object",
+                "description": "robots.txt presence, declared sitemaps, AI-crawler access",
+                "nullable": true,
+                "example": {
+                    "exists": true,
+                    "sitemapsDeclared": [
+                        "https://www.company.com/sitemap.xml"
+                    ]
+                },
+                "required": [],
+                "additionalProperties": true,
+                "properties": {}
+            },
+            "sitemap": {
+                "type": "object",
+                "description": "XML sitemap presence, type, sampled URL count",
+                "nullable": true,
+                "example": {
+                    "exists": true,
+                    "type": "urlset",
+                    "locCountSampled": 120
+                },
+                "required": [],
+                "additionalProperties": true,
+                "properties": {}
+            },
+            "llmsTxt": {
+                "type": "object",
+                "description": "llms.txt presence",
+                "nullable": true,
+                "example": {
+                    "exists": false,
+                    "httpStatus": 404
+                },
+                "required": [],
+                "additionalProperties": true,
+                "properties": {}
+            },
+            "issues": {
+                "type": "array",
+                "description": "Issues found, each with severity, code, message",
+                "nullable": true,
+                "example": [
+                    {
+                        "severity": "high",
+                        "code": "no-meta-description",
+                        "message": "Missing meta description."
+                    }
+                ],
+                "items": {
+                    "type": "object"
+                }
+            },
+            "outreachHooks": {
+                "type": "array",
+                "description": "Plain-English sales/outreach angles derived from the issues",
+                "nullable": true,
+                "example": [
+                    "Pitch: SEO basics - the homepage has no meta description."
+                ],
+                "items": {
+                    "type": "string"
+                }
+            },
+            "error": {
+                "type": "string",
+                "description": "Error detail when status is not checked",
+                "nullable": true,
+                "example": null
+            }
+        },
+        "required": [],
+        "additionalProperties": true
+    },
+    "views": {
+        "overview": {
+            "title": "Overview",
+            "description": "Scores, CMS, issues and outreach hooks at a glance",
+            "transformation": {
+                "fields": [
+                    "domain",
+                    "overallScore",
+                    "grade",
+                    "seoScore",
+                    "securityScore",
+                    "securityGrade",
+                    "cms",
+                    "analytics",
+                    "title",
+                    "issues",
+                    "outreachHooks",
+                    "status"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "domain": {
+                        "label": "Domain",
+                        "format": "text"
+                    },
+                    "overallScore": {
+                        "label": "Overall",
+                        "format": "number"
+                    },
+                    "grade": {
+                        "label": "Grade",
+                        "format": "text"
+                    },
+                    "seoScore": {
+                        "label": "SEO",
+                        "format": "number"
+                    },
+                    "securityScore": {
+                        "label": "Security",
+                        "format": "number"
+                    },
+                    "securityGrade": {
+                        "label": "Sec. grade",
+                        "format": "text"
+                    },
+                    "cms": {
+                        "label": "CMS",
+                        "format": "text"
+                    },
+                    "analytics": {
+                        "label": "Analytics",
+                        "format": "array"
+                    },
+                    "title": {
+                        "label": "Title",
+                        "format": "text"
+                    },
+                    "issues": {
+                        "label": "Issues",
+                        "format": "array"
+                    },
+                    "outreachHooks": {
+                        "label": "Outreach hooks",
+                        "format": "array"
+                    },
+                    "status": {
+                        "label": "Status",
+                        "format": "text"
+                    }
+                }
+            }
+        }
+    }
+}

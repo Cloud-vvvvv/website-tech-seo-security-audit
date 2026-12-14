@@ -1,0 +1,1 @@
+{"actorOutputSchemaVersion":1,"description":"One dataset item per website with tech stack, SEO and security scores, issues, and outreach hooks.","properties":{"dataset":{"description":"Dataset containing one audit row per website","template":"{{links.apiDefaultDatasetUrl}}/items","title":"Results","type":"string"}},"title":"Output of Website Tech Stack, SEO & Security Audit"}
